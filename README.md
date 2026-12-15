@@ -12,5 +12,4 @@
 
 ## 进阶项目
 
-👉 **[gemm-opt](https://github.com/Afterrain-run/gemm-opt)**：在这些基础之上，从三重循环出发，依次用 cache 分块、AVX2/FMA 微内核、OpenMP、MPI
-把双精度矩阵乘法优化了约 90 倍，达到 OpenBLAS 的 76%。
+👉 **[gemm-opt](https://github.com/Afterrain-run/gemm-opt)**：在这些基础之上，从三重循环出发，依次用 Cache 分块、6×8 AVX2/FMA 寄存器微内核、OpenMP、2D SUMMA + `MPI_Ibcast` 双缓冲通信重叠把双精度矩阵乘法提速约 110 倍（达 OpenBLAS 的 87%），并用实测多级带宽构建 Hierarchical Roofline 模型定量定位每一步的硬件瓶颈。
